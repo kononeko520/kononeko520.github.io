@@ -186,9 +186,25 @@ public/fonts/wenkai/
 <link rel="stylesheet" href="/fonts/wenkai/wenkai.css" />
 ```
 
-### 什么时候需要重新生成
+### 字体是自动生成的（不用手管）
 
-GB2312 之外的生僻字（比如「龘」「靐」）仍会退回系统字体。想让它们也用文楷，就重新跑一次脚本：
+完整字体 **`scripts/LXGWWenKai-Regular.ttf`（18.4 MB）已提交在仓库里**，GitHub Actions 每次构建时会自动执行 `scripts/build-font.py`：
+
+1. 扫描 `src/` 下所有文字 → 生成 `wenkai-ui.woff2`（页面实际用到的字）
+2. 用 GB2312 一级 3755 字 → 生成 `wenkai-full.woff2`（兜底常用字）
+
+所以你在网页上直接加文章，**字体自动匹配，不需要任何手动操作**。
+
+本地开发时如果想立刻看到新字，也可以手动跑一次（需要 Python）：
+
+```bash
+pip install fonttools brotli
+python scripts/build-font.py
+```
+
+### 还有哪些字会回退
+
+GB2312 之外的生僻字（比如「龘」「靐」）仍会退回系统字体。如果想让它们也用文楷，把 `scripts/build-font.py` 里的 `gb2312_level1()` 换成更大的字符集（例如 GBK 全集）再提交即可，代价是 `wenkai-full.woff2` 会变大。
 
 补一次就行：
 
