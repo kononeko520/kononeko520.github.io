@@ -678,3 +678,14 @@ body.menu-open { overflow: hidden; }
   .page-wrap > .sidebar-col { order: 2; }
   .page-wrap > .content-col { order: 3; }
 }
+
+/* ================= 锚点跳转不被顶栏遮挡 ================= */
+/* 顶栏是 sticky 的，跳转时需要给标题留出顶栏高度 + 一点呼吸空间 */
+.post-content h2,
+.post-content h3,
+.post-content h4,
+.post-content h5,
+.post-content h6,
+.toc-target {
+  scroll-margin-top: calc(3rem + 1.25rem);
+}
