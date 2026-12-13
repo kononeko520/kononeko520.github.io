@@ -6,20 +6,20 @@ const dateStr = date.toISOString().slice(0, 10);
 ---
 <li>
   <div class="post-card w-full rounded-lg border">
+    <!-- 整块卡片可点击：覆盖层链接（标签链接在它上面，仍可单独点击） -->
+    <a class="card-hit" href={url} aria-label={title}></a>
     {cover && (
-      <a class="contents" aria-label={title} href={url}>
-        <div class="aspect-[5/2] w-full overflow-hidden rounded-lg">
-          <img
-            alt={`Thumbnail of ${title}`}
-            width="718"
-            height="288"
-            loading="lazy"
-            decoding="async"
-            class="object-cover"
-            src={cover}
-          />
-        </div>
-      </a>
+      <div class="aspect-[5/2] w-full overflow-hidden rounded-lg">
+        <img
+          alt={`Thumbnail of ${title}`}
+          width="718"
+          height="288"
+          loading="lazy"
+          decoding="async"
+          class="object-cover"
+          src={cover}
+        />
+      </div>
     )}
     <div class="p-4">
       <h2 class="entry-title text-2xl"><a href={url}>{title}</a></h2>

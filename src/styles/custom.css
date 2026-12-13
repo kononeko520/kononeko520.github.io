@@ -611,3 +611,25 @@ body {
 @media (min-width: 768px) {
   .mobile-profile, .mobile-toc { display: none !important; }
 }
+
+/* ================= 卡片整块可点击 ================= */
+.post-card { position: relative; }
+.card-hit {
+  position: absolute; inset: 0; z-index: 1; border-radius: inherit;
+}
+.post-card a:not(.card-hit) { position: relative; z-index: 2; }
+
+/* ================= 手机端：收起侧栏里的简介/目录，保留热门标签和统计 ================= */
+@media (max-width: 767px) {
+  aside .sidebar-profile,
+  aside .sidebar-toc,
+  aside .sidebar-related,
+  aside hr { display: none; }
+  aside { position: static; padding-top: 0.5rem; }
+  aside .sidebar-tags { margin-top: 0.5rem; }
+  aside .sidebar-stats { margin-top: 1.25rem; }
+}
+
+/* 顶栏图标间距 */
+.header-icons { gap: 1rem; }
+@media (max-width: 767px) { .header-icons { gap: 0.5rem; } }
