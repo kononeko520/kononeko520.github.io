@@ -692,10 +692,20 @@ body.menu-open { overflow: hidden; }
 
 /* ================= 桌面端：只有文章目录自己滚动，头像不位移 ================= */
 @media (min-width: 768px) {
+  /* 侧栏整体不超过一屏：头像固定，目录列表在剩余空间内滚动 */
+  aside {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 5.5rem);
+    overflow: hidden;
+  }
+  aside > hr { flex: 0 0 auto; margin-top: 0.9rem; margin-bottom: 0.9rem; }
+  aside > .sidebar-profile { flex: 0 0 auto; }
   .sidebar-toc {
     display: flex;
     flex-direction: column;
-    max-height: calc(100vh - 15rem);
+    flex: 1 1 auto;
+    min-height: 0;
   }
   .sidebar-toc h2 { flex: none; }
   .sidebar-toc ul {
