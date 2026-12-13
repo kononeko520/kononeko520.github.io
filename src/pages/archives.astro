@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('posts'))
+  .filter((p) => !p.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const byYear = new Map();
+for (const p of posts) {
+  const y = p.data.date.getFullYear();
+  if (!byYear.has(y)) byYear.set(y, []);
+  byYear.get(y).push(p);
+}
+const years = [...byYear.keys()].sort((a, b) => b - a);
+---
+<Base title="归档">
+  <div class="w-full p-4">
+    <h1 class="page-title">归档</h1>
+    <span class="text-black/60 dark:text-white/60">共 {posts.length} 篇文章</span>
+  </div>
+
+  <div class="p-4">
+    {years.map((year) => (
+      <>
+        <h2 class="tl-year" id={`archives-${year}`}>{year}</h2>
+        <div class="archive-timeline">
+          {byYear.get(year).map((p) => (
+            <div class="tl-item">
+              <span class="tl-date">{p.data.date.toISOString().slice(5, 10)}</span>
+              <span class="tl-title"><a href={`/post/${p.id}/`}>{p.data.title}</a></span>
+            </div>
+          ))}
+        </div>
+      </>
+    ))}
+  </div>
+</Base>

@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site.config';
+---
+<Base title="关于">
+  <article class="w-full p-4">
+    <h1 class="page-title">关于</h1>
+    <div class="post-content mt-6">
+      <p>你好，我是 <strong>{SITE.author}</strong>。这里是我的个人博客，记录技术折腾、读书笔记和一些零散的想法。</p>
+      <p>本站使用 <a href="https://astro.build" target="_blank" rel="noopener">Astro</a> 构建，纯静态输出，部署在 Cloudflare Pages（或其他任意静态托管）。</p>
+      <h2>关于这个模板</h2>
+      <p>页面样式参考了 <a href="https://blog.ichr.me/" target="_blank" rel="noopener">ChrAlpha's Blog</a> 的视觉设计（深色卡片式布局），仅用于个人学习与自用。原设计版权归博主所有，请勿直接商用或冒充原作者。</p>
+      <h2>联系我</h2>
+      <ul>
+        {SITE.social.map((s) => (
+          <li><a href={s.url} target="_blank" rel="noopener">{s.name}</a></li>
+        ))}
+      </ul>
+    </div>
+  </article>
+</Base>

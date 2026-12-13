@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('posts')).filter((p) => !p.data.draft);
+const map = new Map();
+for (const p of posts) for (const t of p.data.tags ?? []) map.set(t, (map.get(t) ?? 0) + 1);
+const tags = [...map.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh'));
+---
+<Base title="标签">
+  <div class="w-full p-4">
+    <h1 class="page-title">标签</h1>
+    <span class="text-black/60 dark:text-white/60">共 {tags.length} 个标签</span>
+  </div>
+
+  <div class="p-4">
+    {tags.map(([tag, n]) => (
+      <a class="row-card" href={`/tags/${encodeURIComponent(tag)}/`}>
+        <span>#{tag}</span>
+        <span class="row-card-count">{n} 篇</span>
+      </a>
+    ))}
+  </div>
+</Base>

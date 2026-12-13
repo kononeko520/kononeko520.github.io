@@ -1,0 +1,205 @@
+---
+import '../styles/fc269e8c220102bd.css';
+import '../styles/f987d8949719b2e6.css';
+import '../styles/custom.css';
+import Sidebar from '../components/Sidebar.astro';
+import { SITE } from '../site.config';
+
+const { title, description, toc, related, full } = Astro.props;
+const pageTitle = title ? `${title} | ${SITE.title}` : SITE.title;
+const desc = description || SITE.description;
+const path = Astro.url.pathname;
+const isActive = (url) => (url === '/' ? path === '/' || /^\/\d+\/$/.test(path) : path === url || path.startsWith(url));
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/wenkai/wenkai-site.woff2" crossorigin />
+    <link rel="stylesheet" href="/fonts/wenkai/wenkai.css" />
+    <meta name="theme-color" content="#000000" />
+    <script is:inline>
+      (function () {
+        var mode = localStorage.getItem('user-color-scheme') || 'system';
+        var dark = mode === 'dark' || (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', dark);
+        document.documentElement.dataset.themeMode = mode;
+      })();
+    </script>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-black dark:bg-black dark:text-white">
+    <header class="site-header">
+      <div class="mx-auto flex w-full max-w-def items-stretch justify-between px-4">
+        <details class="z-40 flex flex-col gap-4 bg-white py-2.5 dark:bg-black md:hidden">
+          <summary class="flex list-none flex-row">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="my-auto mr-1 h-6 w-6 fill-current"><path d="M4 18h16v-2H4v2zm0-5h16v-2H4v2zm0-7v2h16V6H4z"></path></svg>
+            <h2 class="inline text-xl">{SITE.title}</h2>
+          </summary>
+          <nav class="flex md:hidden flex-col gap-6 md:flex-row">
+            {SITE.nav.map((item) => (
+              <a class:list={["nav-link", "my-auto p-2 text-black/60 hover:text-black dark:text-white/60 dark:hover:text-white", { "is-active": isActive(item.url) }]} aria-current={isActive(item.url) ? "page" : undefined} href={item.url}>{item.name}</a>
+            ))}
+          </nav>
+        </details>
+
+        <nav class="hidden md:flex flex-col gap-6 md:flex-row">
+          <a class="my-auto hidden md:block" href="/"><h2 class="inline text-xl">{SITE.title}</h2></a>
+          {SITE.nav.map((item) => (
+            <a class:list={["nav-link", "my-auto p-2 text-black/60 hover:text-black dark:text-white/60 dark:hover:text-white", { "is-active": isActive(item.url) }]} aria-current={isActive(item.url) ? "page" : undefined} href={item.url}>{item.name}</a>
+          ))}
+        </nav>
+
+        <div class="relative flex flex-row items-center gap-4">
+          <div class="theme-menu">
+            <button id="theme-toggle" aria-label="切换主题" aria-haspopup="menu" aria-expanded="false" class="theme-toggle text-[#666] hover:text-black dark:text-[#888] dark:hover:text-white">
+              <span class="icon-sun" title="浅色">
+                <svg class="m-auto h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 3v1.5M12 19.5V21M4.2 4.2l1.06 1.06M18.74 18.74l1.06 1.06M3 12h1.5M19.5 12H21M4.2 19.8l1.06-1.06M18.74 5.26l1.06-1.06" stroke-linecap="round"/>
+                  <circle cx="12" cy="12" r="4.2"/>
+                </svg>
+              </span>
+              <span class="icon-moon" title="深色">
+                <svg class="m-auto h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="icon-auto" title="跟随系统">
+                <svg class="m-auto h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="8"/>
+                  <path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" stroke="none"/>
+                </svg>
+              </span>
+            </button>
+
+            <div id="theme-options" class="theme-options" role="menu" hidden>
+              <button class="theme-option" data-mode="light" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" stroke-linecap="round"/></svg>
+                浅色
+              </button>
+              <button class="theme-option" data-mode="dark" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke-linejoin="round"/></svg>
+                深色
+              </button>
+              <button class="theme-option" data-mode="system" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" stroke="none"/></svg>
+                跟随系统
+              </button>
+            </div>
+          </div>
+          <a href="/search/" aria-label="搜索" class="text-[#666] hover:text-black dark:text-[#888] dark:hover:text-white">
+            <svg class="m-auto h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="11" cy="11" r="6.5"/>
+              <path d="M20 20l-4.2-4.2" stroke-linecap="round"/>
+            </svg>
+          </a>
+          <a href="/atom.xml" aria-label="RSS" class="text-[#666] hover:text-black dark:text-[#888] dark:hover:text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-6 w-6"><path fill-rule="evenodd" d="M3.75 4.5a.75.75 0 0 1 .75-.75h.75c8.284 0 15 6.716 15 15v.75a.75.75 0 0 1-.75.75h-.75a.75.75 0 0 1-.75-.75v-.75C18 11.708 12.292 6 5.25 6H4.5a.75.75 0 0 1-.75-.75V4.5Zm0 6.75a.75.75 0 0 1 .75-.75h.75a8.25 8.25 0 0 1 8.25 8.25v.75a.75.75 0 0 1-.75.75H12a.75.75 0 0 1-.75-.75v-.75a6 6 0 0 0-6-6H4.5a.75.75 0 0 1-.75-.75v-.75Zm0 7.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Z" clip-rule="evenodd"></path></svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    {full ? (
+      <div class="mx-auto w-full min-h-[calc(100vh_-_96px)] max-w-def p-4">
+        <slot />
+      </div>
+    ) : (
+      <div class="mx-auto w-full min-h-[calc(100vh_-_96px)] max-w-def gap-4 p-4 md:flex md:flex-row">
+        <div class="mx-auto w-full flex-1 min-w-0 md:max-w-[calc(100%_-_272px)]">
+          <slot />
+        </div>
+        <div class="md:order-first md:basis-64">
+          <Sidebar toc={toc} related={related} />
+        </div>
+      </div>
+    )}
+
+    <footer class="mt-auto h-12 border-t p-4 text-xs text-black/60 dark:text-white/60">
+      <p class="mx-auto w-full max-w-def">
+        Copyright © {new Date().getFullYear()} <a class="footer-link" href="/">{SITE.title}</a> |
+        <a class="footer-link" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a> |
+        <a class="footer-link" href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a> |
+        <a class="footer-link" href="/about/">关于</a>
+      </p>
+    </footer>
+
+    <button id="back-to-top" class="back-to-top" aria-label="返回顶部">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5">
+        <path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+    <script is:inline>
+      (function () {
+        // ---- 主题：点击弹出选项（浅色 / 深色 / 跟随系统） ----
+        var btn = document.getElementById('theme-toggle');
+        var menu = document.getElementById('theme-options');
+        var options = menu ? Array.prototype.slice.call(menu.querySelectorAll('.theme-option')) : [];
+
+        function mode() { return localStorage.getItem('user-color-scheme') || 'system'; }
+        function apply(m) {
+          document.documentElement.dataset.themeMode = m;
+          var dark = m === 'dark' || (m === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.classList.toggle('dark', dark);
+          options.forEach(function (o) {
+            o.setAttribute('aria-current', o.getAttribute('data-mode') === m ? 'true' : 'false');
+          });
+        }
+        function openMenu(show) {
+          if (!menu) return;
+          menu.hidden = !show;
+          if (btn) btn.setAttribute('aria-expanded', String(show));
+        }
+
+        apply(mode());
+        if (btn && menu) {
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            openMenu(menu.hidden);
+          });
+          options.forEach(function (o) {
+            o.addEventListener('click', function () {
+              var m = o.getAttribute('data-mode');
+              localStorage.setItem('user-color-scheme', m);
+              apply(m);
+              openMenu(false);
+            });
+          });
+          document.addEventListener('click', function (e) {
+            if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) openMenu(false);
+          });
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') openMenu(false);
+          });
+        }
+        // 跟随系统时，系统主题变化实时更新
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+          if (mode() === 'system') apply('system');
+        });
+
+        // ---- 返回顶部 ----
+        var top = document.getElementById('back-to-top');
+        function onScroll() {
+          if (!top) return;
+          top.classList.toggle('is-visible', window.scrollY > 400);
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+        if (top) {
+          top.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

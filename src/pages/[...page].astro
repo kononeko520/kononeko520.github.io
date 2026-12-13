@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths({ paginate }) {
+  const posts = (await getCollection('posts'))
+    .filter((p) => !p.data.draft)
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  return paginate(posts, { pageSize: 10 });
+}
+
+const { page } = Astro.props;
+---
+<Base title={page.currentPage === 1 ? '首页' : `第 ${page.currentPage} 页`}>
+  <ul class="flex flex-col gap-4">
+    {page.data.map((post) => <PostCard post={post} />)}
+  </ul>
+
+  {page.lastPage > 1 && (
+    <nav class="pager">
+      {page.url.prev ? (
+        <a class="pager-btn" href={page.url.prev}>← 上一页</a>
+      ) : (
+        <span class="pager-btn is-disabled">← 上一页</span>
+      )}
+      <span class="pager-info">{page.currentPage} / {page.lastPage}</span>
+      {page.url.next ? (
+        <a class="pager-btn" href={page.url.next}>下一页 →</a>
+      ) : (
+        <span class="pager-btn is-disabled">下一页 →</span>
+      )}
+    </nav>
+  )}
+</Base>

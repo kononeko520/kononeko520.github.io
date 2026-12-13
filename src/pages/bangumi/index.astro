@@ -1,0 +1,78 @@
+---
+import Base from '../../layouts/Base.astro';
+import { BANGUMI, STATUS_LABEL } from '../../data/bangumi';
+
+const counts = {
+  done: BANGUMI.filter((x) => x.status === 'done').length,
+  wish: BANGUMI.filter((x) => x.status === 'wish').length,
+};
+---
+<Base full title="番剧">
+  <div class="bangumi-toolbar">
+    <div>
+      <h1 class="page-title">番剧</h1>
+      <span class="text-sm text-black/60 dark:text-white/60">共 {BANGUMI.length} 部 · 点击条目跳转 Bangumi</span>
+    </div>
+    <div class="segmented" role="tablist" aria-label="番剧分类">
+      <button class="seg-btn is-active" data-status="done" role="tab" aria-selected="true">
+        看过 <span class="seg-count">{counts.done}</span>
+      </button>
+      <button class="seg-btn" data-status="wish" role="tab" aria-selected="false">
+        想看 <span class="seg-count">{counts.wish}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="bangumi-grid">
+    {BANGUMI.map((item) => (
+      <a class="bangumi-card" data-status={item.status} href={item.url} target="_blank" rel="noopener noreferrer">
+        <img class="bangumi-card-cover" src={item.cover} alt={item.title} loading="lazy" />
+        <div class="bangumi-card-body">
+          <h2 class="bangumi-card-title">{item.title}</h2>
+          <div class="bangumi-badges">
+            <span class="bangumi-badge">{STATUS_LABEL[item.status]}</span>
+            <span class="bangumi-badge">{item.type}</span>
+            <span class="bangumi-badge">{item.episodes} 话</span>
+            <span class="bangumi-badge">评分 {item.score}</span>
+            {item.myScore != null && <span class="bangumi-badge">我的评分 {item.myScore}</span>}
+          </div>
+          <p class="bangumi-desc">{item.desc}</p>
+        </div>
+      </a>
+    ))}
+  </div>
+
+  <p class="bangumi-empty" id="bangumi-empty" hidden>这个列表还是空的</p>
+
+  <script is:inline>
+    (function () {
+      var buttons = Array.prototype.slice.call(document.querySelectorAll('.seg-btn'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.bangumi-card'));
+      var empty = document.getElementById('bangumi-empty');
+
+      function apply(status) {
+        var n = 0;
+        cards.forEach(function (el) {
+          var show = el.getAttribute('data-status') === status;
+          el.style.display = show ? '' : 'none';
+          if (show) n++;
+        });
+        empty.hidden = n > 0;
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          buttons.forEach(function (b) {
+            b.classList.remove('is-active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('is-active');
+          btn.setAttribute('aria-selected', 'true');
+          apply(btn.getAttribute('data-status'));
+        });
+      });
+
+      apply('done');
+    })();
+  </script>
+</Base>

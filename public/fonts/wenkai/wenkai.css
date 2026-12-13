@@ -1,0 +1,8 @@
+/* LXGW WenKai 站点子集（仅包含本站用到的字符） */
+@font-face {
+  font-family: 'LXGW WenKai';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('./wenkai-site.woff2') format('woff2');
+}

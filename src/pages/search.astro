@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="搜索">
+  <div class="w-full p-4">
+    <h1 class="page-title">搜索</h1>
+    <span class="text-black/60 dark:text-white/60">在当前文章里搜索</span>
+  </div>
+
+  <div class="p-4">
+    <input id="q" class="search-input" type="search" placeholder="输入关键词，比如 Astro…" autocomplete="off" />
+    <div id="results" class="mt-4"><p class="text-sm text-black/60 dark:text-white/60">输入关键词开始搜索</p></div>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var input = document.getElementById('q');
+      var box = document.getElementById('results');
+      var data = [];
+      fetch('/search.json')
+        .then(function (r) { return r.json(); })
+        .then(function (d) { data = d; render(input.value); });
+
+      function render(q) {
+        q = (q || '').trim().toLowerCase();
+        if (!q) {
+          box.innerHTML = '<p class="text-sm text-black/60 dark:text-white/60">输入关键词开始搜索</p>';
+          return;
+        }
+        var list = data.filter(function (p) {
+          var hay = (p.title + ' ' + (p.summary || '') + ' ' + (p.category || '') + ' ' + (p.tags || []).join(' ')).toLowerCase();
+          return hay.indexOf(q) >= 0;
+        }).slice(0, 30);
+        if (!list.length) {
+          box.innerHTML = '<p class="text-sm text-black/60 dark:text-white/60">没有找到相关文章</p>';
+          return;
+        }
+        box.innerHTML = list.map(function (p) {
+          return '<a class="row-card" href="' + p.url + '"><span>' + p.title + '</span><span class="row-card-count">' + p.date + '</span></a>';
+        }).join('');
+      }
+
+      input.addEventListener('input', function (e) { render(e.target.value); });
+    })();
+  </script>
+</Base>
