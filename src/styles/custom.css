@@ -670,3 +670,11 @@ body.menu-open { overflow: hidden; }
 
 /* hidden 属性优先级修复（.pager 等有 display 的元素） */
 [hidden] { display: none !important; }
+
+/* 手机端顺序：简介 → 热门标签/文章统计 → 文章列表 */
+@media (max-width: 767px) {
+  .page-wrap { display: flex; flex-direction: column; }
+  .page-wrap > .mobile-profile { order: 1; }
+  .page-wrap > .sidebar-col { order: 2; }
+  .page-wrap > .content-col { order: 3; }
+}

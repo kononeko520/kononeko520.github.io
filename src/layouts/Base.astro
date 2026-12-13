@@ -128,18 +128,18 @@ const isActive = (url) => (url === '/' ? path === '/' || /^\/\d+\/$/.test(path) 
         <slot />
       </div>
     ) : (
-      <div class="mx-auto w-full min-h-[calc(100vh_-_96px)] max-w-def gap-4 p-4 md:flex md:flex-row">
-        <div class="mx-auto w-full flex-1 min-w-0 md:max-w-[calc(100%_-_272px)]">
-          <div class="mobile-profile md:hidden">
-            <img src={SITE.avatar} alt="Avatar" width="64" height="64" class="mobile-avatar" />
-            <div class="min-w-0">
-              <div class="text-lg leading-tight">{SITE.title}</div>
-              <div class="text-sm text-black/60 dark:text-white/60">{SITE.bio}</div>
-            </div>
+      <div class="page-wrap mx-auto w-full min-h-[calc(100vh_-_96px)] max-w-def gap-4 p-4 md:flex md:flex-row">
+        <div class="mobile-profile md:hidden">
+          <img src={SITE.avatar} alt="Avatar" width="64" height="64" class="mobile-avatar" />
+          <div class="min-w-0">
+            <div class="text-lg leading-tight">{SITE.title}</div>
+            <div class="text-sm text-black/60 dark:text-white/60">{SITE.bio}</div>
           </div>
+        </div>
+        <div class="content-col mx-auto w-full flex-1 min-w-0 md:max-w-[calc(100%_-_272px)]">
           <slot />
         </div>
-        <div class="md:order-first md:basis-64">
+        <div class="sidebar-col md:order-first md:basis-64">
           <Sidebar toc={toc} related={related} />
         </div>
       </div>
