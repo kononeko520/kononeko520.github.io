@@ -94,14 +94,13 @@ def subset(ttf: pathlib.Path, chars: set, out: pathlib.Path) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ttf", default=str(ROOT / "scripts" / "LXGWWenKai-Regular.ttf"))
+    ap.add_argument("--font", default=str(ROOT / "scripts" / "LXGWWenKai-Regular.ttf"))
     args = ap.parse_args()
 
-    ttf = pathlib.Path(args.ttf)
+    ttf = pathlib.Path(args.font)
     if not ttf.exists():
         print(f"找不到字体文件: {ttf}")
-        print("下载：curl -L -o scripts/LXGWWenKai-Regular.ttf "
-              "https://github.com/lxgw/LxgwWenKai/releases/download/v1.510/LXGWWenKai-Regular.ttf")
+        print("仓库中应包含 scripts/LXGWWenKai-Regular.ttf（完整字体，已提交）")
         return 1
 
     ui_chars = site_chars()
