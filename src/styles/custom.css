@@ -541,3 +541,73 @@ body {
 @media (min-width: 768px) {
   .profile-text { width: 100%; text-align: left; }
 }
+
+/* ================= 顶栏结构（手机菜单） ================= */
+.site-header { flex-direction: column; }
+.header-inner {
+  display: flex; align-items: stretch; justify-content: space-between;
+  width: 100%; max-width: 64rem; flex: 1; margin: 0 auto; padding: 0 1rem;
+}
+.menu-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.75rem; height: 2.75rem; margin-left: -0.5rem; color: inherit;
+}
+.mobile-panel { border-top: 1px solid rgba(0, 0, 0, 0.08); background: #fff; width: 100%; }
+.dark .mobile-panel { border-top-color: rgba(255, 255, 255, 0.1); background: #000; }
+.mobile-nav { display: flex; flex-direction: column; padding: 0.25rem 0; }
+.mobile-nav-link {
+  display: flex; align-items: center; min-height: 3rem; padding: 0 1rem;
+  font-size: 1rem; color: rgba(0, 0, 0, 0.75);
+}
+.dark .mobile-nav-link { color: rgba(255, 255, 255, 0.75); }
+.mobile-nav-link.is-active { font-weight: 600; color: rgba(0, 0, 0, 0.95); }
+.dark .mobile-nav-link.is-active { color: #fff; }
+.mobile-actions { display: flex; border-top: 1px solid rgba(0, 0, 0, 0.06); padding: 0.25rem 0 0.5rem; }
+.mobile-actions .mobile-nav-link { flex: 1; }
+@media (min-width: 768px) { .mobile-panel { display: none !important; } }
+
+/* ================= 手机端顶部简介 ================= */
+.mobile-profile { display: flex; align-items: center; gap: 0.75rem; padding: 0.25rem 0.25rem 1rem; }
+.mobile-avatar { width: 3.5rem; height: 3.5rem; border-radius: 9999px; flex: none; object-fit: cover; }
+
+/* ================= 手机端文章目录 ================= */
+.mobile-toc {
+  border: 1px solid rgba(0, 0, 0, 0.12); border-radius: 8px;
+  padding: 0.65rem 0.9rem; margin-bottom: 1rem;
+}
+.dark .mobile-toc { border-color: rgba(255, 255, 255, 0.15); }
+.mobile-toc summary { cursor: pointer; font-size: 0.95rem; font-weight: 600; list-style: none; }
+.mobile-toc summary::-webkit-details-marker { display: none; }
+.mobile-toc summary::after { content: "▾"; float: right; opacity: 0.5; transition: transform 0.2s; }
+.mobile-toc[open] summary::after { transform: rotate(180deg); }
+.mobile-toc ul { margin-top: 0.6rem; display: flex; flex-direction: column; gap: 0.45rem; }
+.mobile-toc a { font-size: 0.9rem; color: rgba(0, 0, 0, 0.7); }
+.dark .mobile-toc a { color: rgba(255, 255, 255, 0.7); }
+
+/* ================= 表格横向滚动容器 ================= */
+.table-wrap { overflow-x: auto; margin: 1em 0; -webkit-overflow-scrolling: touch; }
+.table-wrap table { margin: 0; min-width: 100%; }
+
+/* ================= 手机端整体收紧 ================= */
+@media (max-width: 767px) {
+  html { font-size: 16px; }
+  .header-inner { padding: 0 0.85rem; }
+  .page-title { font-size: 1.35rem; }
+  .entry-title { font-size: 1.2rem; }
+  .post-content { font-size: 0.95rem; line-height: 1.85; }
+  .post-content h2 { font-size: 1.15rem; }
+  .post-content h3 { font-size: 1rem; }
+  .post-content pre { font-size: 0.8rem; }
+  .prev-next { flex-direction: column; gap: 0.75rem; }
+  .prev-next-item.is-next { text-align: left; }
+  .bangumi-card { padding: 0.8rem; gap: 0.8rem; }
+  .bangumi-card-cover { width: 5rem; }
+  .bangumi-toolbar { padding: 0.75rem 0 0.5rem; }
+  .bangumi-grid { gap: 0.75rem; }
+  .post-card .card-summary { font-size: 0.9em; }
+}
+
+/* 桌面端隐藏手机专用块（防止 .mobile-profile 的 display 覆盖 md:hidden） */
+@media (min-width: 768px) {
+  .mobile-profile, .mobile-toc { display: none !important; }
+}

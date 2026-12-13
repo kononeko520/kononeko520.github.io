@@ -11,5 +11,8 @@
   "dependencies": {
     "astro": "^5.14.0",
     "rehype-slug": "^6.0.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.1.0"
   }
 }

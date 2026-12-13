@@ -40,6 +40,16 @@ const related = all
 const dateStr = post.data.date.toISOString().slice(0, 10);
 ---
 <Base title={post.data.title} description={post.data.summary} toc={toc} related={related}>
+  {toc.length > 0 && (
+    <details class="mobile-toc md:hidden">
+      <summary>文章目录</summary>
+      <ul>
+        {toc.map((h) => (
+          <li style={`padding-left:${(h.depth - 2) * 0.9}rem`}><a href={`#${h.slug}`}>{h.text}</a></li>
+        ))}
+      </ul>
+    </details>
+  )}
   <article class="w-full overflow-hidden rounded-lg border">
     {post.data.cover && (
       <div class="aspect-[5/2] w-full overflow-hidden border-b">
