@@ -11,24 +11,53 @@ export async function getStaticPaths({ paginate }) {
 }
 
 const { page } = Astro.props;
+const cur = page.currentPage;
+const total = page.lastPage;
+const urlFor = (n) => (n === 1 ? '/' : `/${n}/`);
+
+// 页码窗口：总页数 ≤7 全显示，否则 1 … cur-1 cur cur+1 … last
+const items = [];
+if (total <= 7) {
+  for (let i = 1; i <= total; i++) items.push(i);
+} else {
+  items.push(1);
+  const start = Math.max(2, cur - 1);
+  const end = Math.min(total - 1, cur + 1);
+  if (start > 2) items.push('…');
+  for (let i = start; i <= end; i++) items.push(i);
+  if (end < total - 1) items.push('…');
+  items.push(total);
+}
 ---
 <Base title={page.currentPage === 1 ? '首页' : `第 ${page.currentPage} 页`}>
   <ul class="flex flex-col gap-4">
     {page.data.map((post) => <PostCard post={post} />)}
   </ul>
 
-  {page.lastPage > 1 && (
-    <nav class="pager">
+  {total > 1 && (
+    <nav class="pager" aria-label="分页">
       {page.url.prev ? (
-        <a class="pager-btn" href={page.url.prev}>← 上一页</a>
+        <a class="pager-btn" href={page.url.prev} aria-label="上一页">←</a>
       ) : (
-        <span class="pager-btn is-disabled">← 上一页</span>
+        <span class="pager-btn is-disabled" aria-hidden="true">←</span>
       )}
-      <span class="pager-info">{page.currentPage} / {page.lastPage}</span>
+
+      <div class="pager-pages">
+        {items.map((it) =>
+          it === '…' ? (
+            <span class="pager-info" aria-hidden="true">…</span>
+          ) : it === cur ? (
+            <span class="pager-btn is-active" aria-current="page">{it}</span>
+          ) : (
+            <a class="pager-btn" href={urlFor(it)} aria-label={`第 ${it} 页`}>{it}</a>
+          )
+        )}
+      </div>
+
       {page.url.next ? (
-        <a class="pager-btn" href={page.url.next}>下一页 →</a>
+        <a class="pager-btn" href={page.url.next} aria-label="下一页">→</a>
       ) : (
-        <span class="pager-btn is-disabled">下一页 →</span>
+        <span class="pager-btn is-disabled" aria-hidden="true">→</span>
       )}
     </nav>
   )}
