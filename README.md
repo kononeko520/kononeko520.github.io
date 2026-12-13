@@ -166,26 +166,29 @@ export const SITE = {
 
 为了让中文标题有辨识度，标题/导航用 **霞鹜文楷**，正文用系统字体。
 
-字体**完全本地化**：
+字体**完全本地化**，分两个子集：
 
 ```
 public/fonts/wenkai/
-├── wenkai.css            # 一条 @font-face
-└── wenkai-site.woff2     # 131 KB，只包含本站用到的 638 个字符
+├── wenkai.css            # 两个 @font-face，各自带 unicode-range
+├── wenkai-ui.woff2       # 131 KB，本站用到的 638 个字符，页面 preload
+└── wenkai-full.woff2     # 863 KB，GB2312 一级 3755 个常用字，按需加载
 ```
 
-`Base.astro` 里做了两件事：
+- 页面正常显示时只用 **wenkai-ui**（131 KB，preload，首帧前就绪，不闪）
+- 新文章出现 UI 子集里没有的常用字时，浏览器才去取 **wenkai-full**（只取一次，之后走缓存）
+- CSS 里 `font-display: block`，所以不会出现"先系统字体再换字"的闪烁
+
+`Base.astro` 里：
 
 ```html
-<link rel="preload" as="font" type="font/woff2" href="/fonts/wenkai/wenkai-site.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="/fonts/wenkai/wenkai-ui.woff2" crossorigin />
 <link rel="stylesheet" href="/fonts/wenkai/wenkai.css" />
 ```
 
-CSS 里 `font-display: block`，字体在首帧前就绪，所以**不会出现"先显示系统字再换字"的闪烁**。
-
 ### 什么时候需要重新生成
 
-字体是按**当前站内出现过的字符**裁剪的。如果新文章里出现了没收录的字，这个字会退回系统字体（能看，但字形不一致）。
+GB2312 之外的生僻字（比如「龘」「靐」）仍会退回系统字体。想让它们也用文楷，就重新跑一次脚本：
 
 补一次就行：
 
