@@ -207,7 +207,29 @@ python scripts/build-font.py
 
 ---
 
-## 七、部署到 GitHub Pages
+## 七、部署状态（已配置好）
+
+| 项目 | 值 |
+| --- | --- |
+| GitHub 仓库 | <https://github.com/kononeko520/kononeko520.github.io> |
+| 访问地址 | <https://blog.heimao.ing> |
+| 部署方式 | push 到 `main` → GitHub Actions 自动构建 → 部署 Pages |
+| 自定义域名 | `blog.heimao.ing`（Cloudflare 代理，CNAME 指向 `kononeko520.github.io`） |
+| 字体 | 本地托管，随构建产物一起发布 |
+
+日常更新只需要：
+
+```bash
+git add .
+git commit -m "更新文章"
+git push
+```
+
+推送后打开仓库的 **Actions** 标签能看到构建进度，约 1 分钟上线。
+
+下面保留当初的配置步骤，换仓库 / 换域名时可以参照。
+
+## 七点五、部署到 GitHub Pages（配置步骤）
 
 ### 1. 建仓库
 
