@@ -23,7 +23,7 @@ const counts = {
     </div>
   </div>
 
-  <div class="bangumi-grid">
+  <div class="bangumi-grid" id="bangumi-grid">
     {BANGUMI.map((item) => (
       <a class="bangumi-card" data-status={item.status} href={item.url} target="_blank" rel="noopener noreferrer">
         <img class="bangumi-card-cover" src={item.cover} alt={item.title} loading="lazy" />
@@ -44,35 +44,94 @@ const counts = {
 
   <p class="bangumi-empty" id="bangumi-empty" hidden>这个列表还是空的</p>
 
+  <nav class="pager" id="bangumi-pager" aria-label="番剧分页" hidden>
+    <button class="pager-btn" data-go="prev" aria-label="上一页">←</button>
+    <div class="pager-pages" id="bangumi-pages"></div>
+    <button class="pager-btn" data-go="next" aria-label="下一页">→</button>
+  </nav>
+
   <script is:inline>
     (function () {
-      var buttons = Array.prototype.slice.call(document.querySelectorAll('.seg-btn'));
+      var PER_PAGE = 12;
+      var grid = document.getElementById('bangumi-grid');
       var cards = Array.prototype.slice.call(document.querySelectorAll('.bangumi-card'));
       var empty = document.getElementById('bangumi-empty');
+      var pager = document.getElementById('bangumi-pager');
+      var pagesBox = document.getElementById('bangumi-pages');
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.seg-btn'));
+      var state = { filter: 'done', page: 1 };
 
-      function apply(status) {
-        var n = 0;
-        cards.forEach(function (el) {
-          var show = el.getAttribute('data-status') === status;
-          el.style.display = show ? '' : 'none';
-          if (show) n++;
+      function filtered() {
+        return cards.filter(function (c) {
+          return !state.filter || c.getAttribute('data-status') === state.filter;
         });
-        empty.hidden = n > 0;
       }
 
-      buttons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          buttons.forEach(function (b) {
-            b.classList.remove('is-active');
-            b.setAttribute('aria-selected', 'false');
+      function render() {
+        var list = filtered();
+        var pageCount = Math.max(1, Math.ceil(list.length / PER_PAGE));
+        if (state.page > pageCount) state.page = pageCount;
+
+        cards.forEach(function (c) { c.style.display = 'none'; });
+        list.slice((state.page - 1) * PER_PAGE, state.page * PER_PAGE).forEach(function (c) {
+          c.style.display = '';
+        });
+        empty.hidden = list.length > 0;
+        buildPager(pageCount);
+      }
+
+      function buildPager(pageCount) {
+        pagesBox.innerHTML = '';
+        if (pageCount <= 1) { pager.hidden = true; return; }
+        pager.hidden = false;
+
+        pager.querySelector('[data-go="prev"]').disabled = state.page === 1;
+        pager.querySelector('[data-go="next"]').disabled = state.page === pageCount;
+
+        for (var i = 1; i <= pageCount; i++) {
+          var btn = document.createElement('button');
+          btn.className = 'pager-btn' + (i === state.page ? ' is-active' : '');
+          btn.textContent = String(i);
+          btn.setAttribute('aria-label', '第 ' + i + ' 页');
+          if (i === state.page) btn.setAttribute('aria-current', 'page');
+          btn.addEventListener('click', (function (p) {
+            return function () { state.page = p; render(); scrollTop(); };
+          })(i));
+          pagesBox.appendChild(btn);
+        }
+      }
+
+      function scrollTop() {
+        var top = grid.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      }
+
+      pager.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-go]');
+        if (!btn) return;
+        var go = btn.getAttribute('data-go');
+        var total = Math.max(1, Math.ceil(filtered().length / PER_PAGE));
+        if (go === 'prev' && state.page > 1) state.page--;
+        if (go === 'next' && state.page < total) state.page++;
+        render();
+        scrollTop();
+      });
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) {
+            t.classList.remove('is-active');
+            t.setAttribute('aria-selected', 'false');
           });
-          btn.classList.add('is-active');
-          btn.setAttribute('aria-selected', 'true');
-          apply(btn.getAttribute('data-status'));
+          tab.classList.add('is-active');
+          tab.setAttribute('aria-selected', 'true');
+          state.filter = tab.getAttribute('data-status');
+          state.page = 1;
+          render();
         });
       });
 
-      apply('done');
+      render();
     })();
   </script>
 </Base>

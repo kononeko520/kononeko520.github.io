@@ -104,7 +104,9 @@ const isActive = (url) => (url === '/' ? path === '/' || /^\/\d+\/$/.test(path) 
         </div>
       </div>
 
-      <!-- 手机端展开的菜单 -->
+    </header>
+      <!-- 手机端展开的菜单（覆盖在页面上，不挤压内容） -->
+      <div id="menu-backdrop" class="menu-backdrop" hidden></div>
       <div id="mobile-panel" class="mobile-panel" hidden>
         <nav class="mobile-nav">
           {SITE.nav.map((item) => (
@@ -113,7 +115,6 @@ const isActive = (url) => (url === '/' ? path === '/' || /^\/\d+\/$/.test(path) 
         </nav>
 
       </div>
-    </header>
 
     {full ? (
       <div class="mx-auto w-full min-h-[calc(100vh_-_96px)] max-w-def p-4">
@@ -212,16 +213,23 @@ const isActive = (url) => (url === '/' ? path === '/' || /^\/\d+\/$/.test(path) 
         function setPanel(show) {
           if (!mpanel) return;
           mpanel.hidden = !show;
+          var bd = document.getElementById('menu-backdrop');
+          if (bd) bd.hidden = !show;
+          document.body.classList.toggle('menu-open', show);
           if (mbtn) {
             mbtn.setAttribute('aria-expanded', String(show));
             mbtn.setAttribute('aria-label', show ? '关闭菜单' : '打开菜单');
           }
         }
+        var mbackdrop = document.getElementById('menu-backdrop');
         if (mbtn && mpanel) {
           mbtn.addEventListener('click', function (e) {
             e.stopPropagation();
             setPanel(mpanel.hidden);
           });
+          if (mbackdrop) {
+            mbackdrop.addEventListener('click', function () { setPanel(false); });
+          }
           document.addEventListener('click', function (e) {
             if (!mpanel.hidden && !mpanel.contains(e.target) && e.target !== mbtn) setPanel(false);
           });
