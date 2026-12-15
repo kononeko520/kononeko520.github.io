@@ -13,3 +13,6 @@ scripts/.chars.txt
 Thumbs.db
 .vscode/
 .idea/
+
+# Bangumi 同步缓存
+scripts/.bgm.json

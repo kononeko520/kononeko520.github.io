@@ -88,17 +88,41 @@ const counts = {
         pager.querySelector('[data-go="prev"]').disabled = state.page === 1;
         pager.querySelector('[data-go="next"]').disabled = state.page === pageCount;
 
-        for (var i = 1; i <= pageCount; i++) {
+        // 页数多时折叠：1 … cur-1 cur cur+1 … last
+        var nums = [];
+        if (pageCount <= 7) {
+          for (var i = 1; i <= pageCount; i++) nums.push(i);
+        } else {
+          var set = [1, pageCount, state.page - 1, state.page, state.page + 1]
+            .filter(function (n) { return n >= 1 && n <= pageCount; })
+            .filter(function (n, idx, arr) { return arr.indexOf(n) === idx; })
+            .sort(function (a, b) { return a - b; });
+          var prev = 0;
+          set.forEach(function (n) {
+            if (n - prev > 1) nums.push('…');
+            nums.push(n);
+            prev = n;
+          });
+        }
+
+        nums.forEach(function (n) {
+          if (n === '…') {
+            var sep = document.createElement('span');
+            sep.className = 'pager-info';
+            sep.textContent = '…';
+            pagesBox.appendChild(sep);
+            return;
+          }
           var btn = document.createElement('button');
-          btn.className = 'pager-btn' + (i === state.page ? ' is-active' : '');
-          btn.textContent = String(i);
-          btn.setAttribute('aria-label', '第 ' + i + ' 页');
-          if (i === state.page) btn.setAttribute('aria-current', 'page');
+          btn.className = 'pager-btn' + (n === state.page ? ' is-active' : '');
+          btn.textContent = String(n);
+          btn.setAttribute('aria-label', '第 ' + n + ' 页');
+          if (n === state.page) btn.setAttribute('aria-current', 'page');
           btn.addEventListener('click', (function (p) {
             return function () { state.page = p; render(); scrollTop(); };
-          })(i));
+          })(n));
           pagesBox.appendChild(btn);
-        }
+        });
       }
 
       function scrollTop() {
